@@ -1,0 +1,139 @@
+<div class="min-h-screen bg-background text-foreground flex">
+  <!-- Sidebar -->
+  <aside class="w-64 bg-sidebar border-r border-sidebar-border p-4 flex flex-col hidden md:flex">
+    <div class="flex items-center gap-2 px-2 mb-6">
+      <div class="h-8 w-8 bg-primary rounded-lg flex items-center justify-center text-primary-foreground font-bold">T</div>
+      <span class="font-bold text-lg">TaskManager</span>
+    </div>
+    <nav class="flex-1 space-y-1">
+      <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md bg-sidebar-accent text-sidebar-accent-foreground">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        Dashboard
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+        Documents
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        Settings
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 md:p-8 overflow-y-auto">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight">Dashboard</h1>
+        <p class="text-muted-foreground mt-1">Overview of your tasks and productivity.</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="relative">
+          <input type="text" placeholder="Search tasks..." class="pl-8 pr-4 py-2 bg-card border border-border rounded-md text-sm w-64 focus:outline-none focus:ring-2 focus:ring-ring">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-2.5 top-2.5 text-muted-foreground"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </div>
+        <div class="h-8 w-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">JD</div>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-8">
+      <div class="bg-card border border-border rounded-lg p-4 shadow-sm">
+        <div class="text-sm text-muted-foreground">Total Tasks</div>
+        <div class="text-2xl font-bold mt-1">{{ totalTasks }}</div>
+      </div>
+      <div class="bg-card border border-border rounded-lg p-4 shadow-sm">
+        <div class="text-sm text-muted-foreground">Completed</div>
+        <div class="text-2xl font-bold mt-1 text-green-600">{{ completedTasks }}</div>
+      </div>
+      <div class="bg-card border border-border rounded-lg p-4 shadow-sm">
+        <div class="text-sm text-muted-foreground">Pending</div>
+        <div class="text-2xl font-bold mt-1 text-yellow-600">{{ pendingTasks }}</div>
+      </div>
+      <div class="bg-card border border-border rounded-lg p-4 shadow-sm">
+        <div class="text-sm text-muted-foreground">Efficiency</div>
+        <div class="text-2xl font-bold mt-1">92%</div>
+      </div>
+    </div>
+
+    <!-- Task Creation & List Area -->
+    <div class="grid gap-6 md:grid-cols-3">
+      <!-- Creation Form -->
+      <div class="md:col-span-1">
+        <div class="bg-card border border-border rounded-lg p-4 shadow-sm sticky top-4">
+          <h2 class="text-lg font-semibold mb-4">New Task</h2>
+          <div class="space-y-4">
+            <input
+              type="text"
+              [(ngModel)]="newTodoTitle"
+              placeholder="Task title"
+              (keyup.enter)="addTodo()"
+              class="w-full px-3 py-2 bg-background border border-border rounded-md text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+            />
+            <textarea
+              [(ngModel)]="newTodoDescription"
+              placeholder="Description (optional)"
+              rows="3"
+              class="w-full px-3 py-2 bg-background border border-border rounded-md text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-none"
+            ></textarea>
+            <button
+              (click)="addTodo()"
+              class="w-full px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring transition-colors"
+            >
+              Create Task
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task List -->
+      <div class="md:col-span-2 space-y-4">
+        <div *ngIf="todos.length === 0" class="text-center py-12 text-muted-foreground border border-dashed border-border rounded-lg">
+          <p>No tasks yet. Create one to get started!</p>
+        </div>
+
+        <div
+          *ngFor="let todo of todos"
+          class="bg-card border border-border rounded-lg p-4 shadow-sm flex items-start gap-4 group hover:shadow-md transition-shadow"
+          [class.opacity-60]="todo.completed"
+        >
+          <input
+            type="checkbox"
+            [checked]="todo.completed"
+            (change)="toggleComplete(todo)"
+            class="mt-1 h-4 w-4 rounded border-border text-primary focus:ring-ring cursor-pointer"
+          />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3
+                class="font-medium truncate cursor-pointer hover:underline"
+                [class.line-through]="todo.completed"
+                [class.text-muted-foreground]="todo.completed"
+                (click)="editTodo(todo)"
+              >
+                {{ todo.title }}
+              </h3>
+              <span class="text-xs text-muted-foreground shrink-0">
+                {{ todo.created_at | date:'short' }}
+              </span>
+            </div>
+            <p
+              *ngIf="todo.description"
+              class="text-sm text-muted-foreground mt-1 line-clamp-2"
+            >
+              {{ todo.description }}
+            </p>
+          </div>
+          <button
+            (click)="deleteTodo(todo.id)"
+            class="opacity-0 group-hover:opacity-100 px-2 py-1 text-xs text-destructive-foreground bg-destructive rounded hover:bg-destructive/90 transition-opacity"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
